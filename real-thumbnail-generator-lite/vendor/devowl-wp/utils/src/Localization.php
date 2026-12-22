@@ -146,12 +146,14 @@ trait Localization
                 }
                 // TranslatePress keeps gettext only when MO::get_filename() ends in `<locale>.mo`.
                 // That private property is normally set by import_from_file(); mirror it on cache hits.
-                // setAccessible is required on PHP 7.4 / 8.0 (RCB Requires PHP: 7.4.0); no-op on 8.1+.
-                // See https://app.clickup.com/t/869fq01k4
+                // setAccessible is required on PHP 7.4 / 8.0; from 8.1 reflection always reaches
+                // private properties, and PHP 8.5 deprecates the no-op call.
                 $moReflection = new ReflectionClass($mo);
                 if ($moReflection->hasProperty('filename')) {
                     $filenameProperty = $moReflection->getProperty('filename');
-                    $filenameProperty->setAccessible(\true);
+                    if (\PHP_VERSION_ID < 80100) {
+                        $filenameProperty->setAccessible(\true);
+                    }
                     $filenameProperty->setValue($mo, (string) ($data['file'] ?? $mofile));
                 }
             }
@@ -245,6 +247,35 @@ trait Localization
             return [$slug, \false];
         }
         return [$slug, $mofile];
+    }
+    /**
+     * Ensure offloaded language packs for the current locale are present in mo-cache.
+     *
+     * WP ≥ 6.7 registers plugin textdomains just-in-time and never calls `load_textdomain`
+     * from `load_plugin_textdomain`. Pages that only use JS translations (no PHP `__()`)
+     * would otherwise never download packs via `override_load_textdomain`.
+     *
+     * Does not load MO into memory — only ensures files are on disk for JIT / script JSON.
+     *
+     * @param string|null $locale
+     */
+    public function ensureLanguagePackDownloaded($locale = null)
+    {
+        if ($this instanceof PackageLocalization) {
+            return;
+        }
+        if (!\method_exists($this, 'getPluginConstant')) {
+            return;
+        }
+        // No meta.json → languages ship with the plugin; nothing to download.
+        if ($this->getRemoteMeta() === \false) {
+            return;
+        }
+        list($packagePath, $packageDomain) = $this->getPackageInfo(Constants::LOCALIZATION_BACKEND);
+        $slug = $this->getPluginConstant(Constants::PLUGIN_CONST_SLUG);
+        $locale = $locale ?? \determine_locale();
+        $mofile = \trailingslashit($packagePath) . $packageDomain . '-' . $locale . '.mo';
+        $this->downloadLanguagePackForMofile($mofile, $slug, $packageDomain, $locale);
     }
     /**
      * Try to download language pack from a remote server for a given language when our build of the plugin does not hold the translations.

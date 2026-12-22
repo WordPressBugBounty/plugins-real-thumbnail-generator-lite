@@ -69,6 +69,10 @@ trait Core
     public function i18n()
     {
         \load_plugin_textdomain($this->getPluginConstant(Constants::PLUGIN_CONST_TEXT_DOMAIN), \false, \dirname(\plugin_basename($this->getPluginConstant(Constants::PLUGIN_CONST_FILE))) . $this->getPluginData('DomainPath'));
+        // Download offloaded packs into mo-cache without loading MO (keeps WP ≥ 6.7 JIT).
+        // Frontend-only React shortcodes never call PHP __() for this domain, so
+        // override_load_textdomain would otherwise never trigger the download.
+        $this->getPluginClassInstance(Constants::PLUGIN_CLASS_LOCALIZATION)->ensureLanguagePackDownloaded();
         // Include text domains of packages
         $packages = $this->getInternalPackages();
         $locale = \determine_locale();

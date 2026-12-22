@@ -3,6 +3,268 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2.7.19 (2026-12-22)
+
+**Note:** This package (@devowl-wp/real-thumbnail-generator) has been updated because a dependency, which is also shipped with this package, has changed.
+
+
+<details><summary>Dependency updates @devowl-wp/utils 1.20.49</summary>
+
+
+**_Purpose of dependency:_** _Utility functionality for all your WordPress plugins._
+##### Bug Fixes
+
+* stop PHP 8.5 deprecation on MO cache filename reflection (CU-1an3nxu2jmg)</details>
+
+<details><summary>Development dependency update @devowl-wp/continuous-integration 0.14.0</summary>
+
+
+**_Purpose of dependency:_** _DevOps macros, job templates and jobs for Gitlab CI and @devowl-wp/node-gitlab-ci._
+##### Bug Fixes
+
+* mint only missing review-app ACME certs on new branches (CU-869f7c5ad)
+* run docker login after sandbox checkout (CU-1an3nxu4nrf)
+* store Docker registry auth without probing the registry (CU-1an3nxu4nrf)
+* sync plugin Version header after CI prerelease npm version (CU-1an3nxu2343)
+
+##### Continuous Integration
+
+* narrow CommonFilesChanged and gitlab-ci containerize triggers (CU-1an3nxu3mrj)
+* restore node_modules_cache for backend builds (CU-1an3nxu4nrf)
+
+##### Features
+
+* migrate public image pulls from GitLab Dependency Proxy to zot (CU-1an3nxu4nrf)
+
+##### Performance Improvements
+
+* speed up ts config and upgrade pnpm to 12.30.1 (CU-1an3nxu4nrf)</details>
+
+<details><summary>Development dependency update @devowl-wp/monorepo-utils 0.2.37</summary>
+
+
+**_Purpose of dependency:_** _Predefined monorepo utilities and tasks._
+##### Continuous Integration
+
+* restore node_modules_cache for backend builds (CU-1an3nxu4nrf)</details>
+
+
+
+
+
+## 2.7.18 (2026-12-18) (not released)
+
+**Note:** This version of the package has not (yet) been released publicly. This happens if changes have been made in dependencies that do not affect this package (e.g. changes for the development of the package). The changes will be rolled out with the next official update.
+
+**Note:** This package (@devowl-wp/real-thumbnail-generator) has been updated because a dependency, which is also shipped with this package, has changed.
+
+
+
+
+
+
+
+## 2.7.17 (2026-12-14) (not released)
+
+**Note:** This version of the package has not (yet) been released publicly. This happens if changes have been made in dependencies that do not affect this package (e.g. changes for the development of the package). The changes will be rolled out with the next official update.
+
+**Note:** This package (@devowl-wp/real-thumbnail-generator) has been updated because a dependency, which is also shipped with this package, has changed.
+
+
+<details><summary>Dependency updates @devowl-wp/utils 1.20.47</summary>
+
+
+**_Purpose of dependency:_** _Utility functionality for all your WordPress plugins._
+##### Maintenance
+
+* complete Vitest 5 monorepo upgrade with unique test prefixes (CU-1an3nxu2mfe)</details>
+
+<details><summary>Development dependency update @devowl-wp/continuous-localization 0.10.0</summary>
+
+
+**_Purpose of dependency:_** _Provide a CLI to push and pull localization files from different translation management systems._
+##### Bug Fixes
+
+* do not digest-skip when pushing the MR target component (CU-1an3nxu3cw9)
+* include msgid_plural changes in PO deltas and isolate temp dirs (CU-1an3nxu3cw9)
+* isolate in-process CLI env from shared process.env (CU-1an3nxu3cw9)
+* isolate prune nock tests from the workstation git remotes (CU-1an3nxu3cw9)
+* merge non-default Weblate pulls and run afterPullCmd in package cwd (CU-1an3nxu3cw9)
+* stop re-exporting sourceDelta from the weblate barrel (CU-1an3nxu3cw9)
+* wait for Weblate empty-delta component deletion before pull (CU-1an3nxu3cw9)
+
+##### Documentation
+
+* close Greptile review [#1](https://git.owlinfra.de/devowlio/devowl-wp/issues/1) matrix (CU-1an3nxu3cw9)
+
+##### Features
+
+* push Weblate feature-branch source deltas (CU-1an3nxu3cw9)
+
+##### Tests
+
+* split nock upload assertions out of push.feature tests (CU-1an3nxu3cw9)</details>
+
+
+
+
+
+## 2.7.16 (2026-12-07) (not released)
+
+**Note:** This version of the package has not (yet) been released publicly. This happens if changes have been made in dependencies that do not affect this package (e.g. changes for the development of the package). The changes will be rolled out with the next official update.
+
+### Maintenance
+
+* adapt package tsconfigs for TypeScript 6+ defaults (CU-1an3nxu1en0)
+* add Laravel Pint to PHP packages via phpcs-config (CU-1an3nxu1en0)
+* migrate packages from ESLint to oxlint (CU-1an3nxu1en0)
+
+### Performance Improvements
+
+* speed up semver via one-pass sync and Lerna patches (CU-1an3nxu2343)
+* wire granular CI needs for package builds and validates (CU-1an3nxu2343)
+
+
+<details><summary>Dependency updates @devowl-wp/freemium 1.3.163</summary>
+
+
+**_Purpose of dependency:_** _Make your plugin to a freemium plugin with predefined Envato support_
+##### Maintenance
+
+* adapt package tsconfigs for TypeScript 6+ defaults (CU-1an3nxu1en0)
+* add Laravel Pint to PHP packages via phpcs-config (CU-1an3nxu1en0)
+* migrate packages from ESLint to oxlint (CU-1an3nxu1en0)</details>
+
+<details><summary>Dependency updates @devowl-wp/real-product-manager-wp-client 1.22.13</summary>
+
+
+**_Purpose of dependency:_** _A WordPress client for Real Product Manager_
+##### Maintenance
+
+* adapt package tsconfigs for TypeScript 6+ defaults (CU-1an3nxu1en0)
+* add Laravel Pint to PHP packages via phpcs-config (CU-1an3nxu1en0)
+* migrate packages from ESLint to oxlint (CU-1an3nxu1en0)</details>
+
+<details><summary>Dependency updates @devowl-wp/real-utils 1.15.1</summary>
+
+
+**_Purpose of dependency:_** _Create about page, rating and newsletter input for WP Real plugins._
+##### Maintenance
+
+* adapt package tsconfigs for TypeScript 6+ defaults (CU-1an3nxu1en0)
+* add Laravel Pint to PHP packages via phpcs-config (CU-1an3nxu1en0)
+* migrate packages from ESLint to oxlint (CU-1an3nxu1en0)</details>
+
+<details><summary>Dependency updates @devowl-wp/utils 1.20.46</summary>
+
+
+**_Purpose of dependency:_** _Utility functionality for all your WordPress plugins._
+##### Bug Fixes
+
+* download offloaded language packs without eager MO load (CU-1an3nxu1718)
+* **utils :** stop inline shell comments in plugin build rm (CU-1an3nxu2343)
+
+##### Maintenance
+
+* adapt package tsconfigs for TypeScript 6+ defaults (CU-1an3nxu1en0)
+* add Laravel Pint to PHP packages via phpcs-config (CU-1an3nxu1en0)
+* migrate packages from ESLint to oxlint (CU-1an3nxu1en0)
+
+##### Performance Improvements
+
+* speed up semver via one-pass sync and Lerna patches (CU-1an3nxu2343)</details>
+
+<details><summary>Development dependency update @devowl-wp/continuous-integration 0.13.0</summary>
+
+
+**_Purpose of dependency:_** _DevOps macros, job templates and jobs for Gitlab CI and @devowl-wp/node-gitlab-ci._
+##### Bug Fixes
+
+* address Greptile findings for httpbingo CA and CI hygiene (CU-1an3nxu2343)
+* materialise CA certs in sandbox jobs without Infisical (CU-1an3nxu2343)
+
+##### Continuous Integration
+
+* add needs to openapi sdk build after install and validates (CU-1an3nxu2343)
+* deploy Real Cookie Banner, Real Media Library and Matomo Proxy to sandbox.devowl.io (CU-861mdx4x5)
+* expand Redis E2E with Dragonfly HA peers (CU-8699kjm3u)
+
+##### Features
+
+* self-host https httpbingo for Playwright MAP and CI e2e (CU-1an3nxu2343)
+
+##### Maintenance
+
+* replace eslint-config with oxlint-config and wire oxfmt/Pint (CU-1an3nxu1en0)
+* upgrade changelog Rspress to 2.1.6 with CI build cache (CU-1an3nxu2343)
+
+##### Performance Improvements
+
+* cache tsc incremental and Vitest under node_modules_cache (CU-1an3nxu2343)
+* unpack UPX-packed mc at setup and golden (CU-1an3nxu2343)
+* unpack UPX-packed task and Infisical at setup and golden (CU-1an3nxu2343)
+* wire granular CI needs for package builds and validates (CU-1an3nxu2343)</details>
+
+<details><summary>Development dependency update @devowl-wp/continuous-localization 0.9.5</summary>
+
+
+**_Purpose of dependency:_** _Provide a CLI to push and pull localization files from different translation management systems._
+##### Maintenance
+
+* migrate packages from ESLint to oxlint (CU-1an3nxu1en0)</details>
+
+<details><summary>Development dependency update @devowl-wp/monorepo-utils 0.2.36</summary>
+
+
+**_Purpose of dependency:_** _Predefined monorepo utilities and tasks._
+##### Maintenance
+
+* migrate packages from ESLint to oxlint (CU-1an3nxu1en0)
+* upgrade changelog Rspress to 2.1.6 with CI build cache (CU-1an3nxu2343)
+
+##### Performance Improvements
+
+* cache tsc incremental and Vitest under node_modules_cache (CU-1an3nxu2343)
+* speed up semver via one-pass sync and Lerna patches (CU-1an3nxu2343)</details>
+
+<details><summary>Development dependency update @devowl-wp/node-gitlab-ci 0.8.27</summary>
+
+
+**_Purpose of dependency:_** _Create dynamic GitLab CI pipelines in JavaScript or TypeScript for each project. Reuse and inherit instructions and avoid duplicate code!_
+##### Maintenance
+
+* migrate packages from ESLint to oxlint (CU-1an3nxu1en0)</details>
+
+<details><summary>Development dependency update @devowl-wp/phpcs-config 0.1.21</summary>
+
+
+**_Purpose of dependency:_** _Predefined functionalities for PHPCS._
+##### Maintenance
+
+* add Laravel Pint to PHP packages via phpcs-config (CU-1an3nxu1en0)
+* replace eslint-config with oxlint-config and wire oxfmt/Pint (CU-1an3nxu1en0)</details>
+
+<details><summary>Development dependency update @devowl-wp/ts-config 0.1.22</summary>
+
+
+**_Purpose of dependency:_** _Predefined compiler options for our backends._
+##### Maintenance
+
+* adapt package tsconfigs for TypeScript 6+ defaults (CU-1an3nxu1en0)
+
+##### Performance Improvements
+
+* cache tsc incremental and Vitest under node_modules_cache (CU-1an3nxu2343)</details>
+
+<details><summary>Development dependency update @devowl-wp/webpack-config 0.2.67</summary>
+
+
+**_Purpose of dependency:_** _Webpack config builder for multiple ecosystems like standalone React frontends, Antd, Preact and WordPress._
+##### Maintenance
+
+* migrate packages from ESLint to oxlint (CU-1an3nxu1en0)</details>
+
+
 ## 2.7.15 (2026-12-03)
 
 ### Maintenance

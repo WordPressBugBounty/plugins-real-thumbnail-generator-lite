@@ -1,16 +1,21 @@
 {
     "name": "@devowl-wp/utils",
-    "version": "1.20.45",
+    "version": "1.20.49",
     "private": true,
     "description": "Utility functionality for all your WordPress plugins.",
     "homepage": "https://devowl.io",
     "license": "GPL-3.0-or-later",
     "author": "devowl",
+    "files": [
+        "dist",
+        "dev",
+        "languages/frontend"
+    ],
+    "type": "module",
     "sideEffects": [
         "**/*.{css,scss,less}",
         "./lib/*.tsx"
     ],
-    "type": "module",
     "exports": {
         ".": {
             "devowl-source": "./lib/index.tsx",
@@ -20,11 +25,6 @@
             "devowl-source": "./lib/antd.scss"
         }
     },
-    "files": [
-        "dist",
-        "dev",
-        "languages/frontend"
-    ],
     "scripts": {
         "bootstrap": "while ! composer install --prefer-dist; do rm -rf vendor; done;",
         "build": "dowl --silent task package/build",
@@ -34,7 +34,7 @@
         "disclaimer:composer": "dowl --silent task @devowl-wp/composer-licenses:disclaimer",
         "i18n:generate:backend": "dowl continuous-localization-ts sync --project backend",
         "i18n:generate:frontend": "dowl continuous-localization-ts sync --project frontend",
-        "lint:eslint": "dowl --silent task @devowl-wp/eslint-config",
+        "lint:oxlint": "dowl --silent task @devowl-wp/oxlint-config",
         "lint:phpcs": "dowl --silent task @devowl-wp/phpcs-config",
         "task": "task --taskfile ./tasks/Taskfile.yml",
         "test:phpunit": "dowl --silent task @devowl-wp/phpunit-config",
@@ -45,14 +45,6 @@
         "wp": "$(which wp)$(test $CI && echo ' --allow-root')",
         "wp:weak": "php -n -dextension=phar.so -dextension=json.so -dextension=mbstring.so -dextension=tokenizer.so -dmemory_limit=-1 $(which wp)$(test $CI && echo ' --allow-root')"
     },
-    "config": {
-        "phpunit-coverage-threshold": 30,
-        "vitest-coverage-threshold": 50
-    },
-    "browserslist": [
-        "defaults",
-        "not IE 11"
-    ],
     "dependencies": {
         "@automattic/interpolate-components": "catalog:frontend",
         "@devowl-wp/api": "workspace:*",
@@ -69,10 +61,10 @@
         "@devowl-wp/composer-licenses": "workspace:*",
         "@devowl-wp/continuous-integration": "workspace:*",
         "@devowl-wp/continuous-localization": "workspace:*",
-        "@devowl-wp/eslint-config": "workspace:*",
         "@devowl-wp/monorepo-utils": "workspace:*",
         "@devowl-wp/node-gitlab-ci": "workspace:*",
         "@devowl-wp/npm-licenses": "workspace:*",
+        "@devowl-wp/oxlint-config": "workspace:*",
         "@devowl-wp/phpcs-config": "workspace:*",
         "@devowl-wp/phpunit-config": "workspace:*",
         "@devowl-wp/ts-config": "workspace:*",
@@ -83,6 +75,7 @@
         "@types/json-form-data": "catalog:types",
         "@types/react": "catalog:types",
         "@types/react-dom": "catalog:types",
+        "@typescript/native": "catalog:build",
         "@vitest/coverage-v8": "catalog:testing",
         "apidoc": "catalog:docs",
         "identity-obj-proxy": "catalog:testing",
@@ -96,6 +89,14 @@
         "webpack-cli": "catalog:webpack",
         "wp-hookdoc": "catalog:docs"
     },
+    "config": {
+        "phpunit-coverage-threshold": 30,
+        "vitest-coverage-threshold": 50
+    },
+    "browserslist": [
+        "defaults",
+        "not IE 11"
+    ],
     "continuous-localization": {
         "locales": {
             "de_AT": false,

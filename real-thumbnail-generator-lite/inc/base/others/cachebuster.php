@@ -1,8 +1,8 @@
 <?php
-// Cachebusters generated on 2026-12-03 10:25:14
+// Cachebusters generated on 2026-12-22 08:40:39
 return [
 	'src/public/dist/admin.css'=> 'b0434c027624925dc3bd50016debed99',
-	'src/public/dist/admin.css.map'=> 'b1fd4d1af38fd2b3c01bbd4770d985c4',
+	'src/public/dist/admin.css.map'=> 'f7e79bb2b506fde6032fa4b41d8e2a7d',
 	'src/public/dist/admin.lite.js'=> 'e75a2b11a5e5579d9610a4eac1900b0d',
 	'src/public/dist/admin.lite.js.map'=> '2bf544c875c5ff0c03a56d3fa9c000f7',
 	'src/public/dist/admin.lite.js.pot'=> 'e58eacb4aa2740c033e6bc4486bfc601',

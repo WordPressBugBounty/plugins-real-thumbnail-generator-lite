@@ -103,10 +103,10 @@ class Adapter implements IOverrideAdapter
             list($schema_folder, $schema_filename) = $this->schemas;
             // If PDF allow the generation for the preview file
             /*if (self::$lastIsPdf) {
-            			// Get width and height
-            			$wh = explode("x", $this->imageEditor->get_suffix());
-            			$this->generate_filename(["width" => $wh[0], "height" => $wh[1]]);
-            		}*/
+                  // Get width and height
+                  $wh = explode("x", $this->imageEditor->get_suffix());
+                  $this->generate_filename(["width" => $wh[0], "height" => $wh[1]]);
+              }*/
             $generate = $this->rtgEditor->generate($schema_folder);
             if (!$this->rtgEditor->isValid($generate)) {
                 return $resized;

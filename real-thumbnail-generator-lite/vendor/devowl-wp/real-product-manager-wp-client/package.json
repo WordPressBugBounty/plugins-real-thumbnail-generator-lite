@@ -1,27 +1,27 @@
 {
     "name": "@devowl-wp/real-product-manager-wp-client",
-    "version": "1.22.12",
+    "version": "1.22.16",
     "private": true,
     "description": "A WordPress client for Real Product Manager",
     "homepage": "https://devowl.io",
     "license": "GPL-3.0-or-later",
     "author": "DevOwl",
+    "files": [
+        "dist",
+        "dev",
+        "languages/frontend"
+    ],
+    "type": "module",
     "sideEffects": [
         "**/*.{css,scss,less}",
         "./lib/*.tsx"
     ],
-    "type": "module",
     "exports": {
         ".": {
             "devowl-source": "./lib/index.tsx",
             "default": "./lib/index.js"
         }
     },
-    "files": [
-        "dist",
-        "dev",
-        "languages/frontend"
-    ],
     "scripts": {
         "bootstrap": "while ! composer install --prefer-dist; do rm -rf vendor; done;",
         "build": "dowl --silent task @devowl-wp/utils:package/build",
@@ -31,16 +31,12 @@
         "disclaimer:composer": "dowl --silent task @devowl-wp/composer-licenses:disclaimer",
         "i18n:generate:backend": "dowl continuous-localization-ts sync --project backend",
         "i18n:generate:frontend": "dowl continuous-localization-ts sync --project frontend",
-        "lint:eslint": "dowl --silent task @devowl-wp/eslint-config",
+        "lint:oxlint": "dowl --silent task @devowl-wp/oxlint-config",
         "lint:phpcs": "dowl --silent task @devowl-wp/phpcs-config",
         "task": "task --taskfile ./tasks/Taskfile.yml",
         "wp": "$(which wp)$(test $CI && echo ' --allow-root')",
         "wp:weak": "php -n -dextension=phar.so -dextension=json.so -dextension=mbstring.so -dextension=tokenizer.so -dmemory_limit=-1 $(which wp)$(test $CI && echo ' --allow-root')"
     },
-    "browserslist": [
-        "defaults",
-        "not IE 11"
-    ],
     "dependencies": {
         "@ant-design/icons": "catalog:frontend",
         "@devowl-wp/react-utils": "workspace:*",
@@ -54,10 +50,10 @@
         "@devowl-wp/composer-licenses": "workspace:*",
         "@devowl-wp/continuous-integration": "workspace:*",
         "@devowl-wp/continuous-localization": "workspace:*",
-        "@devowl-wp/eslint-config": "workspace:*",
         "@devowl-wp/monorepo-utils": "workspace:*",
         "@devowl-wp/node-gitlab-ci": "workspace:*",
         "@devowl-wp/npm-licenses": "workspace:*",
+        "@devowl-wp/oxlint-config": "workspace:*",
         "@devowl-wp/phpcs-config": "workspace:*",
         "@devowl-wp/ts-config": "workspace:*",
         "@devowl-wp/utils": "workspace:*",
@@ -65,6 +61,7 @@
         "@swc-node/register": "catalog:build",
         "@types/react": "catalog:types",
         "@types/react-dom": "catalog:types",
+        "@typescript/native": "catalog:build",
         "tslib": "catalog:build",
         "typescript": "catalog:build",
         "webpack": "catalog:webpack",
@@ -76,6 +73,10 @@
         "react": "*",
         "react-dom": "*"
     },
+    "browserslist": [
+        "defaults",
+        "not IE 11"
+    ],
     "continuous-localization": {
         "locales": {
             "de_AT": false,
